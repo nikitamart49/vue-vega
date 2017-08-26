@@ -1,4 +1,4 @@
-export default function createView (options, vegaSpec) {
+export function createView (options, vegaSpec) {
   const parse = options.parse
   const logLevel = options.logLevel
   const renderType = options.renderType
@@ -10,3 +10,12 @@ export default function createView (options, vegaSpec) {
     .renderer(renderType)
     .hover()
 }
+
+export function wrapWithValues (data) {
+  let result = data
+  if (Array.isArray(data)) {
+    result = {values: data}
+  }
+  return result
+}
+
