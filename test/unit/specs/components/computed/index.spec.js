@@ -1,4 +1,4 @@
-import vegaLiteComputed from 'src/components/props/vegaLiteComputed'
+import vegaLiteComputed from 'src/components/computed'
 
 describe('vegaLiteComputed', () => {
   const sandbox = sinon.sandbox.create()
@@ -11,7 +11,27 @@ describe('vegaLiteComputed', () => {
 
   beforeEach(() => {
     vegaLiteSpecProps = {
-      schema: 'https://vega.github.io/schema/vega-lite/v2.json',
+      $schema: 'https://vega.github.io/schema/vega-lite/v2.json',
+      height: 12,
+      width: 11,
+      autoResize: true,
+      background: 'red',
+      padding: 10,
+      config: {
+        fillStroke: 'green'
+      },
+      name: 'test-spec',
+      selection: {
+        touch: {type: 'single', on: 'dblclick'}
+      },
+      title: 'Test Chart',
+      transform: [
+        {
+          bin: true,
+          field: 'IMDB_Rating',
+          as: 'bin_IMDB_Rating'
+        }
+      ],
       description: 'BlaBla',
       mark: 'bar',
       encoding: {
@@ -21,7 +41,7 @@ describe('vegaLiteComputed', () => {
     }
 
     vegaLiteSpecResult = {
-      '$schema': 'https://vega.github.io/schema/vega-lite/v2.json',
+      $schema: 'https://vega.github.io/schema/vega-lite/v2.json',
       description: 'BlaBla',
       mark: 'bar',
       encoding: {
@@ -29,7 +49,27 @@ describe('vegaLiteComputed', () => {
       },
       data: {
         values: []
-      }
+      },
+      height: 12,
+      width: 11,
+      autoResize: true,
+      background: 'red',
+      padding: 10,
+      config: {
+        fillStroke: 'green'
+      },
+      name: 'test-spec',
+      selection: {
+        touch: {type: 'single', on: 'dblclick'}
+      },
+      title: 'Test Chart',
+      transform: [
+        {
+          bin: true,
+          field: 'IMDB_Rating',
+          as: 'bin_IMDB_Rating'
+        }
+      ]
     }
 
     vegaLiteCompileOutput = {
@@ -40,9 +80,15 @@ describe('vegaLiteComputed', () => {
       compileVegaLite: sandbox.stub().returns(vegaLiteCompileOutput)
     }
 
+    let someOtheStuff = {
+      blabla: 111,
+      zzzzz: 1
+    }
+
     context = {
       ...vegaLiteSpecProps,
-      ...vegaLiteCompileDelegate
+      ...vegaLiteCompileDelegate,
+      ...someOtheStuff
     }
   })
 
