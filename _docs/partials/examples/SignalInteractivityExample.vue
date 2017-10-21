@@ -21,8 +21,10 @@
     },
     methods: {
       onPointer (tuple) {
-        this.field = tuple.fields[1]
-        this.value = tuple.values[1]
+        if (tuple && tuple.fields) {
+          this.field = tuple.fields[1]
+          this.value = tuple.values[1]
+        }
       }
     }
   }
